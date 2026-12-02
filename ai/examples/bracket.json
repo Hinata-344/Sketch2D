@@ -1,0 +1,117 @@
+{
+  "name": "L字ブラケット",
+  "ops": [
+    {
+      "op": "polyline",
+      "id": "outline",
+      "closed": true,
+      "auto": true,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          80,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "op": "dim",
+      "type": "length",
+      "ref": "outline.0",
+      "value": 80,
+      "name": "W"
+    },
+    {
+      "op": "dim",
+      "type": "length",
+      "ref": "outline.1",
+      "value": 20,
+      "name": "T"
+    },
+    {
+      "op": "dim",
+      "type": "length",
+      "ref": "outline.5",
+      "value": 60,
+      "name": "H"
+    },
+    {
+      "op": "dim",
+      "type": "length",
+      "ref": "outline.4",
+      "value": "T",
+      "name": "T2"
+    },
+    {
+      "op": "circle",
+      "id": "hole1",
+      "center": [
+        10,
+        45
+      ],
+      "dia": 6,
+      "dim_name": "D1"
+    },
+    {
+      "op": "dim",
+      "type": "point_line",
+      "point": "hole1.center",
+      "line": "outline.5",
+      "value": 10,
+      "name": "Hx"
+    },
+    {
+      "op": "dim",
+      "type": "distance",
+      "a": "hole1.center",
+      "b": "origin",
+      "direction": "vertical",
+      "value": 45,
+      "name": "Hy"
+    },
+    {
+      "op": "circle",
+      "id": "hole2",
+      "center": [
+        60,
+        10
+      ],
+      "dia": "D1"
+    },
+    {
+      "op": "dim",
+      "type": "horizontal",
+      "a": "hole1.center",
+      "b": "hole2.center",
+      "value": 50,
+      "name": "Pitch"
+    },
+    {
+      "op": "dim",
+      "type": "vertical",
+      "a": "hole2.center",
+      "b": "origin",
+      "value": 10,
+      "name": "H2y"
+    }
+  ]
+}

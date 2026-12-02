@@ -5,7 +5,8 @@
   "scripts": {
     "copy-web": "node scripts/copy-web.cjs",
     "dev": "npm run copy-web && tauri dev",
-    "build": "npm run copy-web && tauri build --bundles app"
+    "build": "npm run copy-web && tauri build --bundles app",
+    "ai:test": "node ai/test.js"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"

@@ -378,7 +378,7 @@ function glyphSpecs() {
     if (T === 'horizontal' || T === 'vertical') {
       const a = pp(c.pts[0]), b = pp(c.pts[1]);
       specs.push({ c, grp: 'h' + c.pts.slice().sort().join('-'), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, tx: b.x - a.x, ty: b.y - a.y, line: 1 });
-    } else if (['parallel', 'perpendicular', 'equal', 'collinear', 'tangent'].includes(T)) {
+    } else if (['parallel', 'perpendicular', 'equal', 'collinear', 'tangent', 'tangentAt'].includes(T)) {
       for (const cid of c.cus) { const k = doc.cu[cid]; if (k.axis) continue; const m = mid(k); specs.push({ c, grp: 'c' + cid, x: m.x, y: m.y, tx: m.tx, ty: m.ty, line: 1 }); }
     } else {
       const pts = T === 'symmetric' ? c.pts : [c.pts[0]];
@@ -421,7 +421,7 @@ function drawGlyph(type, x, y, key) {
     case 'parallel': g.moveTo(x - 4, y + 5); g.lineTo(x - 0.5, y - 5); g.moveTo(x + 0.5, y + 5); g.lineTo(x + 4, y - 5); break;
     case 'perpendicular': g.moveTo(x - 5, y + 4); g.lineTo(x + 5, y + 4); g.moveTo(x, y + 4); g.lineTo(x, y - 5); break;
     case 'equal': g.moveTo(x - 5, y - 2); g.lineTo(x + 5, y - 2); g.moveTo(x - 5, y + 2); g.lineTo(x + 5, y + 2); break;
-    case 'tangent': g.arc(x, y + 1.5, 3.5, 0, TAU); g.moveTo(x - 6, y - 2); g.lineTo(x + 6, y - 2); break;
+    case 'tangent': case 'tangentAt': g.arc(x, y + 1.5, 3.5, 0, TAU); g.moveTo(x - 6, y - 2); g.lineTo(x + 6, y - 2); break;
     case 'concentric': g.arc(x, y, 2.2, 0, TAU); g.moveTo(x + 5, y); g.arc(x, y, 5, 0, TAU); break;
     case 'midpoint': g.moveTo(x - 5, y + 4); g.lineTo(x + 5, y + 4); g.lineTo(x, y - 5); g.closePath(); break;
     case 'collinear': g.moveTo(x - 6, y); g.lineTo(x - 1.5, y); g.moveTo(x + 1.5, y); g.lineTo(x + 6, y); break;

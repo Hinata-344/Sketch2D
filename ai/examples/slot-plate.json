@@ -1,0 +1,15 @@
+{
+  "name": "長穴つきプレート",
+  "ops": [
+    { "op": "rect", "id": "plate", "p1": [0, 0], "p2": [100, 50], "width_name": "PW", "height_name": "PH" },
+    { "op": "slot", "id": "slot", "c1": [30, 25], "c2": [70, 25], "width": 10, "dim_name": "SW" },
+    { "op": "dim", "type": "horizontal", "a": "slot.c1", "b": "origin", "value": 30, "name": "SX1" },
+    { "op": "dim", "type": "vertical", "a": "slot.c1", "b": "origin", "value": "PH/2", "name": "SY" },
+    { "op": "dim", "type": "horizontal", "a": "slot.c2", "b": "slot.c1", "value": 40, "name": "SL" },
+    { "op": "constrain", "type": "horizontal", "refs": ["slot.axis"] },
+    { "op": "circle", "id": "h1", "center": [10, 10], "dia": 5, "dim_name": "HD" },
+    { "op": "dim", "type": "horizontal", "a": "h1.center", "b": "origin", "value": 10, "name": "HX" },
+    { "op": "dim", "type": "vertical", "a": "h1.center", "b": "origin", "value": 10, "name": "HY" },
+    { "op": "note", "id": "memo", "at": [0, 70], "text": "穴は M4 用 / 板厚 3mm", "width": 50 }
+  ]
+}

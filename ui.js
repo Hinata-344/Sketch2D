@@ -112,7 +112,7 @@ const GROUPS = [
 ];
 const CONS_NAME = {
   coincident: '一致', pointOn: '点を曲線上に', concentric: '同心', midpoint: '中点', fix: '固定', horizontal: '水平', vertical: '垂直',
-  parallel: '平行', perpendicular: '垂直', collinear: '同一線上', tangent: '正接', equal: '等しい', symmetric: '対称',
+  parallel: '平行', perpendicular: '垂直', collinear: '同一線上', tangent: '正接', tangentAt: '正接', equal: '等しい', symmetric: '対称',
 };
 
 function buildToolbar() {

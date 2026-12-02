@@ -297,9 +297,17 @@ function editDim(c) {
 }
 
 /* ---------- 拘束の適用 ---------- */
+// 端点を共有している曲線どうしなら、その点の id を返す
+function sharedEndpoint(k1, k2) {
+  const ends = k => k.type === 'line' ? [k.a, k.b] : k.type === 'arc' ? [k.s, k.e] : [];
+  for (const p of ends(k1)) for (const q of ends(k2)) if (p === q || dist2(pp(p), pp(q)) < 1e-6) return p;
+  return null;
+}
 function makeTangent(i1, i2) {
   let k1 = doc.cu[i1], k2 = doc.cu[i2];
   if (k1.type !== 'line' && k2.type === 'line') { [i1, i2] = [i2, i1]; [k1, k2] = [k2, k1]; }
+  { const sh = (k1.type === 'line' || k1.type === 'arc') && k2.type === 'arc' ? sharedEndpoint(k1, k2) : null;   // 端点で接する場合は、退化しない式を使う
+    if (sh != null) return { type: 'tangentAt', pts: [sh], cus: [i1, i2] }; }
   if (k1.type === 'line') return { type: 'tangent', cus: [i1, i2], sg: sign(leftDist(pp(k2.c), k1)) };
   const d = dist2(pp(k1.c), pp(k2.c)), r1 = curveR(k1), r2 = curveR(k2);
   let a = 1, b = 1;

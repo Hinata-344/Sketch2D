@@ -103,6 +103,16 @@
         const d = Math.hypot(A.x(k1.c) - A.x(k2.c), A.y(k1.c) - A.y(k2.c));
         return [d - (c.k1 * A.rad(c.cus[0]) + c.k2 * A.rad(c.cus[1]))];
       }
+      case 'tangentAt': {   // 端点を共有する 線×円弧 / 円弧×円弧 の正接 (端点で接線が一致)
+        const k1 = cu[c.cus[0]], k2 = cu[c.cus[1]], P = c.pts[0];
+        const v2x = A.x(k2.c) - A.x(P), v2y = A.y(k2.c) - A.y(P), l2 = Math.hypot(v2x, v2y) || 1e-9;
+        if (k1.type === 'line') {
+          const d = A.dir(c.cus[0]), ld = Math.hypot(d[0], d[1]) || 1e-9;
+          return [(d[0] * v2x + d[1] * v2y) / (ld * l2)];
+        }
+        const v1x = A.x(k1.c) - A.x(P), v1y = A.y(k1.c) - A.y(P), l1 = Math.hypot(v1x, v1y) || 1e-9;
+        return [(v1x * v2y - v1y * v2x) / (l1 * l2)];
+      }
       case 'midpoint': {
         const k = cu[c.cus[0]], p = c.pts[0];
         return [A.x(p) - (A.x(k.a) + A.x(k.b)) / 2, A.y(p) - (A.y(k.a) + A.y(k.b)) / 2];

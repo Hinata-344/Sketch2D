@@ -22,6 +22,18 @@
 ホーム画面で「新規スケッチ」を作り、`L` 線分 / `R` 長方形 / `C` 円 / `A` 円弧 / `D` 寸法 / `T` トリム / `F` フィレット / `O` オフセット / `M` ミラー など。
 `?` キー、またはツールバーの「使い方」に一覧があります。
 
+## AI から設計する (Claude などのエージェント向け)
+
+JSON の操作リスト(ops)を書くだけで、拘束・寸法つきのスケッチを作れます。GUI は不要です。結果は完全拘束かどうか(自由度)や、拘束が足りない図形の名前などの構造化データで返るので、AI が確認しながら直せます。作ったファイルは、アプリや Obsidian でそのまま開けます。
+
+```sh
+node ai/cli.js build ai/examples/bracket.json -o bracket.sketch2d --svg bracket.svg --labels
+node ai/cli.js set bracket.sketch2d W=100 T=25     # 寸法を変えると形が連動
+claude mcp add sketch2d -- node ai/mcp.js          # MCP サーバーとして登録 (Claude Code の例)
+```
+
+仕様は [docs/AI.md](docs/AI.md)、エージェント向けの案内は [AGENTS.md](AGENTS.md) にあります。テストは `npm run ai:test`。
+
 ## ビルド(macOS)
 
 必要なもの: Node.js、Rust(1.92 以上)、Xcode Command Line Tools
