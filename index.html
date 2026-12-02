@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch2D — 2D スケッチ・拘束・寸法</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="titlebar">
+    <div class="logo">◢ Sketch2D</div>
+    <button id="homeBtn" title="ホームに戻る (自動保存されます)">ホーム</button>
+    <div class="doctab"><span class="dot"></span><input id="fname" value="無題" spellcheck="false" title="ファイル名 (書き出し・保存に使われます)"></div>
+    <div id="savestat"></div>
+    <div class="sp"></div>
+    <div class="ver">2D スケッチ専用</div>
+  </div>
+  <div id="ribbon">
+    <div class="tabs" role="tablist"><div class="tab on" data-tab="sketch">スケッチ</div><div class="tab" data-tab="memo">メモ</div><button id="ribbonMode" class="rmode" title="ツールバーの表示を切り替え">アイコンのみ</button></div>
+    <div id="tools" role="toolbar" aria-label="スケッチのツール"></div>
+    <div id="memotools" role="toolbar" aria-label="メモのツール"></div>
+  </div>
+  <div id="main">
+    <aside id="browser">
+      <div class="bh">ブラウザ</div>
+      <div id="tree"></div>
+    </aside>
+    <div id="viewport">
+      <canvas id="cv" tabindex="0" role="application" aria-label="スケッチの作図領域"></canvas>
+      <div id="pal">
+        <div id="palHead">スケッチ パレット <span class="chev">▾</span></div>
+        <div id="palBody"></div>
+      </div>
+      <div id="valbox"><span></span><input type="text" spellcheck="false" autocomplete="off"></div>
+      <div id="touchbar">
+        <button id="tbUndo">元に戻す</button><button id="tbRedo">やり直し</button><button id="tbNum">数値入力</button><button id="tbEsc">完了・取消</button><button id="tbSnap">スナップ</button><button id="tbFit">全体表示</button>
+      </div>
+      <div id="entry"></div>
+      <textarea id="noteEdit" spellcheck="false"></textarea>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div id="statusbar">
+    <div id="hint" aria-live="polite"></div>
+    <div id="dofs"></div>
+    <div id="coord"></div>
+  </div>
+</div>
+<div id="home">
+  <div class="hwrap">
+    <div class="hhead">
+      <div><h1>スケッチ</h1><div class="sub">プロジェクトは自動保存されます</div></div>
+      <div class="hbtns">
+        <input id="hsearch" type="search" placeholder="名前で検索" spellcheck="false">
+        <select id="hsort"><option value="updated">更新が新しい順</option><option value="created">作成が新しい順</option><option value="name">名前順</option></select>
+        <button id="hnewf" class="sec">＋ 新規フォルダ</button>
+        <button id="hopen" class="sec">ファイルから開く…</button>
+        <button id="hhelp" class="sec">使い方</button>
+        <button id="hnew" class="pri">＋ 新規スケッチ</button>
+      </div>
+    </div>
+    <div id="hcrumb"></div>
+    <div id="hcount"></div>
+    <div id="hempty">まだスケッチがありません。「新規スケッチ」から始めましょう。</div>
+    <div id="hgrid"></div>
+    <div id="hloc"><span></span><button id="hlocopen">Finder で開く</button><button id="hlocchg">保存場所を変更…</button></div>
+  </div>
+</div>
+<div id="modal"></div>
+<div id="menu"></div>
+<input type="file" id="dxfIn" accept=".dxf,.DXF" hidden>
+<input type="file" id="imgIn" accept="image/*" hidden>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<script src="solver.js"></script>
+<script src="core.js"></script>
+<script src="render.js"></script>
+<script src="tools.js"></script>
+<script src="notes.js"></script>
+<script src="create2.js"></script>
+<script src="lib.js"></script>
+<script src="embed.js"></script>
+<script src="home.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

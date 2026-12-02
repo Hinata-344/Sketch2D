@@ -1,0 +1,9 @@
+{
+  "id": "sketch2d-viewer",
+  "name": "Sketch2D",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Sketch2D の .sketch2d ファイルを Obsidian で開いて、閲覧・編集します (PC・スマホ対応)。",
+  "author": "Sketch2D",
+  "isDesktopOnly": false
+}

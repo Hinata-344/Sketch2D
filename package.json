@@ -1,0 +1,13 @@
+{
+  "name": "sketch2d",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "copy-web": "node scripts/copy-web.cjs",
+    "dev": "npm run copy-web && tauri dev",
+    "build": "npm run copy-web && tauri build --bundles app"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
